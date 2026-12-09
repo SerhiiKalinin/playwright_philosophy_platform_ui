@@ -33,7 +33,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
-    launchOptions: {args: ['--start-maximized']},
+    launchOptions: {args: process.env.CI ? [] : ['--start-maximized']},
   },
 
   /* Configure projects for major browsers */
