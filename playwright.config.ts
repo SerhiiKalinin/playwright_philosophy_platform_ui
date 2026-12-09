@@ -1,8 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-console.log(
-  'Device profile:',
-  devices['Galaxy S20 Ultra']
-);
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -32,38 +28,44 @@ export default defineConfig({
     baseURL: 'http://localhost:5173',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    headless: false,
+    headless: !!process.env.CI ? true : false,
+    //headless: false,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
+    launchOptions: {args: ['--start-maximized']},
   },
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
+    // {
+    //   name: 'chromium',
+    //   use: { ...devices['Desktop Chrome'] },
+    // },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     {
       name: 'Mobile Chrome',
-      use: { ...devices['Pixel 10'], headless: false},
+      use: { ...devices['Pixel 10']},
+      //use: { ...devices['Pixel 10'], headless: false},
     },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
+    {
+      name: 'Mobile Safari',
+      use: {
+        ...devices['iPhone 17'],
+        browserName: 'webkit',
+      },
+    },
 
     /* Test against branded browsers. */
     // {

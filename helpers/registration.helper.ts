@@ -1,3 +1,6 @@
+import { type Page } from '@playwright/test';
+import { registration } from '../pages/registration.page';
+
 class RegistrationHelper {
     /** Create an email address unique to this run. */
     public createUniqueEmail(): string {
@@ -11,6 +14,13 @@ class RegistrationHelper {
             () => chars[Math.floor(Math.random() * chars.length)]
         ).join('');
     }
+
+    public async submitRegistrationForm(page: Page, email: string, password: string, confirmPassword: string = password): Promise<void> {
+        await page.getByTestId(registration.emailInput).fill(email);
+        await page.getByTestId(registration.passwordInput).fill(password);
+        await page.getByTestId(registration.passwordConfirmationInput).fill(confirmPassword);
+        await page.getByTestId(registration.submitButton).click();
+    } 
 }
 
 export default new RegistrationHelper();
