@@ -4,4 +4,5 @@ export const login = {
     passwordInput: 'login-password-input',
     submitButton: 'login-submit-button',
     wrongCredentialsError: 'login-error',
+    signUpLink: 'signup-link'
 };
