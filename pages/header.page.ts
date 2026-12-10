@@ -1,6 +1,7 @@
 export const header = {
     mobileMenuToggle: 'site-header-menu-toggle',
     logoutButton: 'site-header-logout-button',
+    loginLink: 'site-header-login-link',
     thoughtsLink: 'site-header-thoughts-link',
     overviewLink: 'site-header-overview-link',
     schoolsLink: 'site-header-schools-link',

@@ -19,4 +19,5 @@ export const registration = {
     passwordWarning: 'registration-password-error',
     confirmPasswordWarning: 'registration-password-confirmation-error',
     wrongEmailWarning: 'registration-email-error-invalid',
+    emailExistsMessage: 'registration-email-exists-message'
 };

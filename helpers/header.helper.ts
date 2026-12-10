@@ -11,6 +11,7 @@ class headerHelper {
             overview: header.overviewLink,
             schools: header.schoolsLink,
             settings: header.settingsLink,
+            login: header.loginLink
         };
         const item = items[link];
         if (!item) {
