@@ -2,11 +2,8 @@ import { test, expect } from '@playwright/test';
 import { pages } from '../pages.js';
 import { registration } from '../pages/registration.page';
 import registrationHelper from '../helpers/registration.helper';
-import loginHelper from '../helpers/login.helper';
 import headerHelper from '../helpers/header.helper';
-import { overview } from '../pages/overview.page.js';
 import { login } from '../pages/login.page.js';
-import { settings } from '../pages/settings.page.js';
 import { footer } from '../pages/footer.page.js';
 import commonHelper from '../helpers/common.helper.js';
 

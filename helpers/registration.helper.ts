@@ -1,5 +1,6 @@
-import { type Page } from '@playwright/test';
+import { Locator, type Page } from '@playwright/test';
 import { registration } from '../pages/registration.page';
+import { expect } from '@playwright/test';
 
 class RegistrationHelper {
     /** Create an email address unique to this run. */
@@ -20,7 +21,14 @@ class RegistrationHelper {
         await page.getByTestId(registration.passwordInput).fill(password);
         await page.getByTestId(registration.passwordConfirmationInput).fill(confirmPassword);
         await page.getByTestId(registration.submitButton).click();
-    } 
+    }
+
+    public async togglePasswordVisibility(page: Page, button: string, visible: boolean): Promise<void> {
+        const locator = page.getByTestId(button);
+        await expect(locator).toHaveAttribute('aria-pressed', visible ? 'false' : 'true');
+        await locator.click();
+        await expect(locator).toHaveAttribute('aria-pressed', visible ? 'true' : 'false');
+    }
 }
 
 export default new RegistrationHelper();

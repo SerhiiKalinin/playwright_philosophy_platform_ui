@@ -13,6 +13,11 @@ class commonHelper {
         const locator = page.getByTestId(element);
         hasValue ? await expect(locator).toHaveValue(value) : await expect(locator).not.toHaveValue(value);
     }
+
+    public async elementHasAttribute(page: Page, element: string, attribute: string, value: string, hasAttribute: boolean=true): Promise<void> {
+        const locator = page.getByTestId(element);
+        hasAttribute ? await expect(locator).toHaveAttribute(attribute, value) : await expect(locator).not.toHaveAttribute(attribute, value);
+    }
 }
 
 export default new commonHelper();
