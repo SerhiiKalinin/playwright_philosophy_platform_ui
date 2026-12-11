@@ -33,14 +33,14 @@ test.describe('Login page form validation', () => {
 
   test('Clicking the unhide toggle displays the password as plain text', async ({ page }) => {
     await page.getByTestId(login.passwordInput).fill(password);
-    await registrationHelper.togglePasswordVisibility(page, login.passwordToggle, true);
+    await loginHelper.togglePasswordVisibility(page, login.passwordToggle, true);
     await commonHelper.elementHasAttribute(page, login.passwordInput, 'type', 'text');
   });
 
   test('Clicking the hide toggle masks the password again', async ({ page }) => {
     await page.getByTestId(login.passwordInput).fill(password);
-    await registrationHelper.togglePasswordVisibility(page, login.passwordToggle, true);
-    await registrationHelper.togglePasswordVisibility(page, login.passwordToggle, false);
+    await loginHelper.togglePasswordVisibility(page, login.passwordToggle, true);
+    await loginHelper.togglePasswordVisibility(page, login.passwordToggle, false);
     await commonHelper.elementHasAttribute(page, login.passwordInput, 'type', 'password');
   });
 
