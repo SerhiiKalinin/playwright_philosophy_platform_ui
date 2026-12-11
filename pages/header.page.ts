@@ -1,6 +1,7 @@
 export const header = {
     mobileMenuToggle: 'site-header-menu-toggle',
     logoutButton: 'site-header-logout-button',
+    loginLink: 'site-header-login-link',
     thoughtsLink: 'site-header-thoughts-link',
     overviewLink: 'site-header-overview-link',
     schoolsLink: 'site-header-schools-link',
@@ -17,4 +18,5 @@ export const header = {
     schoolsListTitle: '[data-testid="site-header-school-suggestions-title-desktop"]',
     allMatchedPhilosophersLink: 'site-header-see-all-philosophers-desktop',
     allMatchedSchoolsLink: 'site-header-see-all-schools-desktop',
+    become_a_studentLink: 'site-header-become-student-label'
 };
