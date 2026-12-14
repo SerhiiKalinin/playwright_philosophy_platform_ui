@@ -1,5 +1,4 @@
 import { type Page } from '@playwright/test';
-import { header } from '../pages/header.page';
 import { expect } from '@playwright/test';
 
 class commonHelper {
@@ -22,7 +21,7 @@ class commonHelper {
     public async elementHasText(page: Page, element: string, value: string, hasText: boolean=true): Promise<void> {
         const locator = page.getByTestId(element);
         hasText ? await expect(locator).toHaveText(value) : await expect(locator).not.toHaveText(value);
-    }    
+    }  
 }
 
 export default new commonHelper();

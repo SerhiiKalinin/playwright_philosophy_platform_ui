@@ -5,4 +5,7 @@ export const overview = {
     emptyStateQuote: 'overview-empty-quote',
     emptyStateCta: 'overview-empty-action',
     philosopherLinks: '[data-testid*="-philosopher-link"]',
+    postAuthor: (postNumber: number) => `overview-post-${postNumber}-author`,
+    postAuthors: '[data-testid^="overview-post-"][data-testid$="-author"]',
+    overviewSkeleton: 'overview-skeleton'
 };
