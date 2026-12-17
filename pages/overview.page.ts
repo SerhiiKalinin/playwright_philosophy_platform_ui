@@ -7,5 +7,8 @@ export const overview = {
     philosopherLinks: '[data-testid*="-philosopher-link"]',
     postAuthor: (postNumber: number) => `overview-post-${postNumber}-author`,
     postAuthors: '[data-testid^="overview-post-"][data-testid$="-author"]',
-    overviewSkeleton: 'overview-skeleton'
+    overviewSkeleton: 'overview-skeleton',
+    schoolFilterToggle: 'overview-school-filter-toggle',
+    schoolFilterOptions: 'overview-school-options',
+    firstPhilosopherCardInGrid: 'overview-post-1-philosopher-link'
 };
