@@ -8,6 +8,9 @@ export const pages = {
     thoughts: '/posts',
     settings: '/settings',
     search: '/search',
+    dashboard: '/dashboard',
+    not_found: '/404',
+    server_error: '/servererror',
     philosopher: (id: string | number) => `/philosopher/${id}`,
     school: (id: string | number) => `/school/${id}`,
 } as const;

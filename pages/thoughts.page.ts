@@ -1,0 +1,17 @@
+export const thoughts = {
+    page: 'public-posts-page',
+    title: 'public-posts-title',
+    background: 'public-posts-background',
+    schoolFilter: 'public-posts-school-filter',
+    schoolFilterToggle: 'public-posts-school-filter-toggle',
+    schoolOptions: 'public-posts-school-options',
+    allSchoolsOption: 'public-posts-school-option-all',
+    schoolOption: (optionIndex: number) => `public-posts-school-option-${optionIndex}`,
+    postsGrid: 'public-posts-cards',
+    postCard: (postNumber: number) => `public-post-${postNumber}`,
+    philosopherLink: (postNumber: number) => `public-post-${postNumber}-philosopher-link`,
+    philosopherLinks: '[data-testid^="public-post-"][data-testid$="-philosopher-link"]',
+    schoolsList: (postNumber: number) => `public-post-${postNumber}-schools`,
+    schoolsLists: '[data-testid^="public-post-"][data-testid$="-schools"]',
+    sentinel: 'public-posts-sentinel',
+};
