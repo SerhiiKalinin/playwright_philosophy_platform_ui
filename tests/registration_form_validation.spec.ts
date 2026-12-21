@@ -1,8 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { pages } from '../pages.js';
 import registrationHelper from '../helpers/registration.helper';
-import loginHelper from '../helpers/login.helper';
-import { login } from '../pages/login.page.js';
 import commonHelper from '../helpers/common.helper.js';
 import { registration } from '../pages/registration.page.js';
 

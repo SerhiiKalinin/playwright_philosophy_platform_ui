@@ -6,6 +6,8 @@ export const overview = {
     emptyStateCta: 'overview-empty-action',
     philosopherLinks: '[data-testid*="-philosopher-link"]',
     postAuthor: (postNumber: number) => `overview-post-${postNumber}-author`,
+    philosopherLink: (postNumber: number) => `overview-post-${postNumber}-philosopher-link`,
+    philosopherName: (postIndex: number) => `overview-post-${postIndex}-philosopher-name`,
     postAuthors: '[data-testid^="overview-post-"][data-testid$="-author"]',
     overviewSkeleton: 'overview-skeleton',
     schoolFilterToggle: 'overview-school-filter-toggle',

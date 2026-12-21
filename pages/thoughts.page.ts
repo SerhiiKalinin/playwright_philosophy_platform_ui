@@ -10,6 +10,7 @@ export const thoughts = {
     postsGrid: 'public-posts-cards',
     postCard: (postNumber: number) => `public-post-${postNumber}`,
     philosopherLink: (postNumber: number) => `public-post-${postNumber}-philosopher-link`,
+    philosopherName: (postIndex: number) => `public-post-${postIndex}-philosopher-name`,
     philosopherLinks: '[data-testid^="public-post-"][data-testid$="-philosopher-link"]',
     schoolsList: (postNumber: number) => `public-post-${postNumber}-schools`,
     schoolsLists: '[data-testid^="public-post-"][data-testid$="-schools"]',
