@@ -9,6 +9,7 @@ export const thoughts = {
     schoolOption: (optionIndex: number) => `public-posts-school-option-${optionIndex}`,
     postsGrid: 'public-posts-cards',
     postCard: (postNumber: number) => `public-post-${postNumber}`,
+    postSchool: (postNumber: number, chipNumber: number = postNumber) => `public-post-${postNumber}-school-${chipNumber}`,
     philosopherLink: (postNumber: number) => `public-post-${postNumber}-philosopher-link`,
     philosopherName: (postIndex: number) => `public-post-${postIndex}-philosopher-name`,
     philosopherLinks: '[data-testid^="public-post-"][data-testid$="-philosopher-link"]',
