@@ -60,14 +60,25 @@ test.describe('Student search philosophers', () => {
       await page.goto(pages.search('philosophers'));
       philosopherName = await page.getByTestId(search_philosophers.philosopherName(1)).innerText();
       await page.getByTestId(search_philosophers.philosopherLink(1)).click();
-      await philosopherHelper.verifyCorrectPhilosopherPage(page, philosopherName);     
+      await test.step('Student sees the correct philosopher page', async () => {
+        await philosopherHelper.verifyCorrectPhilosopherPage(page, philosopherName);  
+      });
+      await test.step('Student sees the "read more" button', async () => {
+        await expect(page.getByTestId(philosopher.readMore)).toBeVisible();
+      });      
     });
 
     test('Student is able to open a philosopher page by clicking a philosopher card on School page', async ({ page }) => {
       await page.goto(pages.school(schoolId));
       philosopherName = await page.getByTestId(school.philosopherName(1)).innerText();
       await page.getByTestId(school.philosopherLink(1)).click();
-      await philosopherHelper.verifyCorrectPhilosopherPage(page, philosopherName);  
+      await test.step('Student sees the correct philosopher page', async () => {
+        await philosopherHelper.verifyCorrectPhilosopherPage(page, philosopherName);  
+      });
+      await test.step('Student sees the "read less" button when clicking "read more" button', async () => {
+        await page.getByTestId(philosopher.readMore).click();
+        await expect(page.getByTestId(philosopher.readLess)).toBeVisible();
+      });  
     });
 
     test('Student is able to open a philosopher page by selecting a philosopher from the search suggestions', async ({ page }) => {
