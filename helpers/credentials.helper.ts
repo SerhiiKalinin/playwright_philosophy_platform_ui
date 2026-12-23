@@ -21,7 +21,11 @@ const credentials: Record<string, BrowserCredentials> = {
     'student_search_schools.spec.ts': {
     chromium: 'student_schools_01@example.com',
     webkit: 'student_schools_02@example.com',   
-  }  
+  },
+    'student_settings_validation.spec.ts': {
+    chromium: 'student_settings_01@example.com',
+    webkit: 'student_settings_02@example.com',   
+  }
 };
 
 class CredentialsHelper {
