@@ -16,4 +16,5 @@ export const thoughts = {
     schoolsList: (postNumber: number) => `public-post-${postNumber}-schools`,
     schoolsLists: '[data-testid^="public-post-"][data-testid$="-schools"]',
     sentinel: 'public-posts-sentinel',
+    skeleton: 'public-posts-skeleton'
 };
