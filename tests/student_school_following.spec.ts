@@ -11,7 +11,7 @@ import { header } from '../pages/header.page.js';
 import { philosopher } from '../pages/philosopher.page.js';
 import philosopherHelper from '../helpers/philosopher.helper.js';
 
-test.describe('Student school following', () => {
+test.describe('Student school following @critical', () => {
   const password = 'passDefault1!';
   const id = '1';
   let schoolName = '';

@@ -8,7 +8,7 @@ import { overview } from '../pages/overview.page.js';
 import { login } from '../pages/login.page.js';
 import { settings } from '../pages/settings.page.js';
 
-test.describe('Student registration to account deletion', () => {
+test.describe('Student registration to account deletion @critical', () => {
   const email = registrationHelper.createUniqueEmail();
   const password = registrationHelper.createRandomPassword();
 
