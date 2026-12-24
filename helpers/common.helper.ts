@@ -1,5 +1,4 @@
 import { type Page } from '@playwright/test';
-import { header } from '../pages/header.page';
 import { expect } from '@playwright/test';
 
 class commonHelper {
@@ -22,6 +21,22 @@ class commonHelper {
     public async elementHasText(page: Page, element: string, value: string, hasText: boolean=true): Promise<void> {
         const locator = page.getByTestId(element);
         hasText ? await expect(locator).toHaveText(value) : await expect(locator).not.toHaveText(value);
+    }
+
+    public async extractNumberFromText(page: Page, testId: string): Promise<number> {
+        const text = await page.getByTestId(testId).innerText();
+        const match = text.match(/\d+/);
+        if (!match) {
+            throw new Error(`Could not extract number from text: "${text}"`);
+        }
+        return Number(match[0]);
+    }
+    
+    public async getCardCount(page: Page, testId: string, skeletonTestId?: string,): Promise<number> {
+    if (skeletonTestId) {
+        await expect(page.getByTestId(skeletonTestId)).toBeHidden();
+    }
+    return page.getByTestId(testId).locator('article').count();
     }    
 }
 

@@ -19,5 +19,11 @@ export const registration = {
     passwordWarning: 'registration-password-error',
     confirmPasswordWarning: 'registration-password-confirmation-error',
     wrongEmailWarning: 'registration-email-error-invalid',
-    emailExistsMessage: 'registration-email-exists-message'
+    emailExistsMessage: 'registration-email-exists-message',
+    philosopherQuotes: 'featured-quotes',
+    chrysippQuote: 'quote-chrysippus',
+    bohrQuote: 'quote-niels-bohr',
+    kantQuote: 'quote-kant',
+    schrodingerQuote: 'quote-schrodinger',
+    confuciusQuote: 'quote-confucius'
 };
