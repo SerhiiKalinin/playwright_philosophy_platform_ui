@@ -8,7 +8,7 @@ import { overview } from '../pages/overview.page.js';
 import { philosopher } from '../pages/philosopher.page.js';
 import { mobileBottomMenu } from '../pages/mobile_bottom_menu';
 
-test.describe('Student philosopher following', () => {
+test.describe('Student philosopher following @critical', () => {
   const password = 'passDefault1!';
   const id = '28';
   let philosopherName = '';

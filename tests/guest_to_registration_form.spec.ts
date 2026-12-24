@@ -6,7 +6,7 @@ import { login } from '../pages/login.page.js';
 import { footer } from '../pages/footer.page.js';
 import commonHelper from '../helpers/common.helper.js';
 
-test.describe('Guest navigates to the registration form', () => {
+test.describe('Guest navigates to the registration form @critical', () => {
   test('Guest can open the registration form by clicking the input on Home page', async ({ page }) => {
     await page.goto(pages.homepage);
     await expect(page.getByTestId(registration.collapsedState)).toBeVisible();
