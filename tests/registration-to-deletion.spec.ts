@@ -8,9 +8,19 @@ import { overview } from '../pages/overview.page.js';
 import { login } from '../pages/login.page.js';
 import { settings } from '../pages/settings.page.js';
 
-test.describe('Student registration to account deletion @critical', () => {
-  const email = registrationHelper.createUniqueEmail();
-  const password = registrationHelper.createRandomPassword();
+test.describe('Student registration to account deletion @critical @smoke', () => {
+  let email: string;
+  let password: string;
+
+  test.beforeEach(async ({ page }, testInfo) => {
+    email = registrationHelper.createUniqueEmail();
+    password = registrationHelper.createRandomPassword();
+    if (testInfo.project.name === 'Mobile Safari') {
+      email = `ios_${email}`;
+    } else if (testInfo.project.name === 'Mobile Chrome') {
+      email = `android_${email}`;
+    }
+  });
 
   test('Student can complete the flow from registration to account deletion', async ({ page }) => {
     await test.step('1. Register a new student', async () => {
